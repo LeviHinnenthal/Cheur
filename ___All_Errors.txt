@@ -1,0 +1,46 @@
+CorrelationId: ae49df11-7260-4d07-b33e-749aaf15d83a
+UTC DateTime: 02/17/2026 14:08:46
+
+The following files/folders have not been downloaded
+0. Cheur/docs/archives/backend/api/__init__.py
+1. Cheur/docs/archives/backend/api/routes/__init__.py
+2. Cheur/docs/archives/backend/core/__init__.py
+3. Cheur/docs/archives/backend/services/__init__.py
+4. Cheur/venv/Lib/site-packages/pytz/zoneinfo/Mexico
+5. Cheur/venv/Lib/site-packages/pytz/zoneinfo/Pacific
+6. Cheur/venv/Lib/site-packages/pytz/zoneinfo/US
+7. Cheur/venv/Lib/site-packages/referencing/tests/__init__.py
+8. Cheur/venv/Lib/site-packages/referencing/py.typed
+9. Cheur/venv/Lib/site-packages/requests-2.32.3.dist-info/REQUESTED
+10. Cheur/venv/Lib/site-packages/rpds/py.typed
+11. Cheur/venv/Lib/site-packages/scikit_learn-1.8.0.dist-info/REQUESTED
+12. Cheur/venv/Lib/site-packages/sklearn/_build_utils/__init__.py
+13. Cheur/venv/Lib/site-packages/sklearn/tests/__init__.py
+14. Cheur/venv/Lib/site-packages/smmap/test/__init__.py
+15. Cheur/venv/Lib/site-packages/soupsieve/py.typed
+16. Cheur/venv/Lib/site-packages/starlette/py.typed
+17. Cheur/venv/Lib/site-packages/streamlit/vendor/__init__.py
+18. Cheur/venv/Lib/site-packages/streamlit/py.typed
+19. Cheur/venv/Lib/site-packages/streamlit-1.53.1.dist-info/REQUESTED
+20. Cheur/venv/Lib/site-packages/tenacity/py.typed
+21. Cheur/venv/Lib/site-packages/tornado/platform/__init__.py
+22. Cheur/venv/Lib/site-packages/tornado/test/__init__.py
+23. Cheur/venv/Lib/site-packages/tornado/py.typed
+24. Cheur/venv/Lib/site-packages/typing_inspection/__init__.py
+25. Cheur/venv/Lib/site-packages/typing_inspection/py.typed
+26. Cheur/venv/Lib/site-packages/tzdata/zoneinfo/__init__.py
+27. Cheur/venv/Lib/site-packages/uritemplate/py.typed
+28. Cheur/venv/Lib/site-packages/urllib3/contrib/__init__.py
+29. Cheur/venv/Lib/site-packages/uvicorn/lifespan/__init__.py
+30. Cheur/venv/Lib/site-packages/uvicorn/loops/__init__.py
+31. Cheur/venv/Lib/site-packages/uvicorn/middleware/__init__.py
+32. Cheur/venv/Lib/site-packages/uvicorn/protocols/__init__.py
+33. Cheur/venv/Lib/site-packages/uvicorn-0.34.0.dist-info/REQUESTED
+34. Cheur/venv/Lib/site-packages/watchdog/__init__.py
+35. Cheur/venv/Lib/site-packages/watchdog/py.typed
+36. Cheur/venv/Lib/site-packages/webcolors-25.10.0.dist-info/REQUESTED
+37. Cheur/venv/Lib/site-packages/websockets/asyncio/__init__.py
+38. Cheur/venv/Lib/site-packages/websockets/sync/__init__.py
+39. Cheur/venv/Lib/site-packages/websockets/py.typed
+40. Cheur/venv/Lib/site-packages/websockets-14.2.dist-info/REQUESTED
+41. Cheur/venv/Lib/site-packages/scipy-1.17.0-cp313-cp313-win_amd64.whl

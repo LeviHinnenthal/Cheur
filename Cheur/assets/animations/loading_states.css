@@ -1,0 +1,428 @@
+/*
+  Brand Scouter - Loading State Animations
+  Phase 1.2: Pulse, Radar, Progress Indicators
+*/
+
+/* === SHARED LOADER CONTAINER === */
+.loader-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    min-height: 200px;
+    width: 100%;
+}
+
+.loader-logo {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.loader-message {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: #e6edf3;
+    text-align: center;
+    margin-top: 16px;
+    animation: messageFade 0.5s ease-in;
+}
+
+.loader-submessage {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: #8b949e;
+    text-align: center;
+    margin-top: 8px;
+    animation: messageFade 0.5s ease-in;
+}
+
+@keyframes messageFade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === 1. PULSE LOADER (Quick Operations) === */
+.pulse-loader {
+    width: 120px;
+    height: 120px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pulse-logo {
+    width: 60px;
+    height: 60px;
+    position: relative;
+    z-index: 10;
+}
+
+.pulse-ring {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 3px solid #FF6B35;
+    border-radius: 50%;
+    opacity: 0;
+    animation: pulseRing 1.5s ease-out infinite;
+}
+
+.pulse-ring:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.pulse-ring:nth-child(3) {
+    animation-delay: 1.0s;
+}
+
+@keyframes pulseRing {
+    0% {
+        transform: scale(0.5);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* === 2. RADAR SCANNER (Website Scraping) === */
+.radar-scanner {
+    width: 140px;
+    height: 140px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.radar-background {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border: 2px solid #30363d;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(31, 111, 235, 0.05) 0%, transparent 70%);
+}
+
+/* Radar grid circles */
+.radar-grid {
+    position: absolute;
+    border: 1px solid rgba(48, 54, 61, 0.5);
+    border-radius: 50%;
+}
+
+.radar-grid-1 {
+    width: 33%;
+    height: 33%;
+}
+
+.radar-grid-2 {
+    width: 66%;
+    height: 66%;
+}
+
+.radar-logo {
+    width: 50px;
+    height: 50px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Rotating scan line */
+.scan-line {
+    position: absolute;
+    width: 2px;
+    height: 50%;
+    top: 0;
+    left: 50%;
+    margin-left: -1px;
+    background: linear-gradient(to bottom,
+        #FF6B35 0%,
+        rgba(255, 107, 53, 0.6) 50%,
+        rgba(255, 107, 53, 0) 100%
+    );
+    transform-origin: bottom center;
+    animation: rotateScan 3s linear infinite;
+}
+
+/* Scan line trail effect */
+.scan-line::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    opacity: 0.4;
+    transform: rotate(-15deg);
+    transform-origin: bottom center;
+}
+
+.scan-line::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: inherit;
+    opacity: 0.2;
+    transform: rotate(-30deg);
+    transform-origin: bottom center;
+}
+
+@keyframes rotateScan {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Radar blip dots */
+.radar-blip {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: #FF6B35;
+    border-radius: 50%;
+    opacity: 0;
+    animation: blipPulse 3s ease-out infinite;
+}
+
+.radar-blip-1 {
+    top: 20%;
+    left: 60%;
+    animation-delay: 0.5s;
+}
+
+.radar-blip-2 {
+    top: 50%;
+    right: 20%;
+    animation-delay: 1.2s;
+}
+
+.radar-blip-3 {
+    bottom: 25%;
+    left: 30%;
+    animation-delay: 2.0s;
+}
+
+@keyframes blipPulse {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+    5% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    15% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
+/* === 3. PROGRESS INDICATOR (AI Analysis) === */
+.progress-indicator {
+    width: 160px;
+    height: 160px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+}
+
+.progress-circle-bg {
+    stroke: #30363d;
+    stroke-width: 8;
+    fill: none;
+}
+
+.progress-circle-fill {
+    stroke: #1f6feb;
+    stroke-width: 8;
+    fill: none;
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+    transition: stroke-dashoffset 0.5s ease;
+    stroke-linecap: round;
+}
+
+/* Progress animation */
+@keyframes fillProgress {
+    from {
+        stroke-dashoffset: 440;
+    }
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.progress-center {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-logo {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 8px;
+}
+
+.progress-logo .logo-ring {
+    animation: gentlePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes gentlePulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(0.95);
+    }
+}
+
+.progress-percentage {
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: #58a6ff;
+    text-align: center;
+}
+
+.progress-status {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: 14px;
+    color: #8b949e;
+    animation: statusFade 0.5s ease-in;
+}
+
+@keyframes statusFade {
+    from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+    }
+}
+
+/* === MESSAGE ROTATION === */
+.message-rotating {
+    animation: messageRotate 0.5s ease-in-out;
+}
+
+@keyframes messageRotate {
+    0% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    50% {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    51% {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === COUNTER/BADGE === */
+.loader-counter {
+    display: inline-block;
+    background: rgba(31, 111, 235, 0.15);
+    border: 1px solid #1f6feb;
+    color: #58a6ff;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: 'JetBrains Mono', monospace;
+    margin-top: 12px;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 768px) {
+    .loader-container {
+        padding: 30px 15px;
+        min-height: 160px;
+    }
+
+    .loader-logo {
+        width: 100px;
+        height: 100px;
+    }
+
+    .pulse-loader,
+    .radar-scanner {
+        width: 100px;
+        height: 100px;
+    }
+
+    .progress-indicator {
+        width: 130px;
+        height: 130px;
+    }
+
+    .loader-message {
+        font-size: 14px;
+    }
+
+    .loader-submessage {
+        font-size: 12px;
+    }
+}
+
+/* === SHIMMER EFFECT (Optional enhancement) === */
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.loader-shimmer {
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s ease-in-out infinite;
+}

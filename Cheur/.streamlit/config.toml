@@ -1,0 +1,16 @@
+[server]
+maxUploadSize = 10  # MB - für PDF-Upload
+
+[theme]
+# base = "light" stellt sicher, dass Streamlit 1.53+ alle abgeleiteten
+# Sidebar-Widget-Farben korrekt berechnet (verhindert "Invalid color" Warnungen)
+base = "light"
+primaryColor = "#2B76F7"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f8fa"
+textColor = "#24292f"
+font = "sans serif"
+
+[client]
+showErrorDetails = true
+toolbarMode = "minimal"  # Cleaner UI

@@ -1,0 +1,28 @@
+# Enhanced Brand Scouter - Zusätzliche Dependencies
+# Installation: pip install -r requirements_enhanced.txt
+
+# Core Dependencies (bereits vorhanden)
+streamlit>=1.32.0
+playwright>=1.42.0
+requests>=2.31.0
+pillow>=10.2.0
+
+# Neue Dependencies für Enhanced Extraction
+colorthief>=0.2.1           # Farb-Paletten aus Bildern extrahieren
+webcolors>=1.13             # Farb-Konvertierung & Validierung
+tinycss2>=1.2.1             # CSS Parsing (optional für zukünftige Features)
+
+# Optional: Bessere Fehlerbehandlung
+tenacity>=8.2.3             # Retry-Logic mit Exponential Backoff
+
+# AI Libraries (bereits vorhanden)
+ollama>=0.1.6               # Ollama Support
+# anthropic - nicht benötigt, nutzen native requests
+
+# Document Processing (bereits vorhanden, falls genutzt)
+pypdf>=4.0.0                # PDF Parsing
+python-docx>=1.1.0          # DOCX Parsing
+
+# Export Tools (Arbeitspaket 3 - Enhancement 1)
+python-pptx>=0.6.23         # PowerPoint Export (#1015)
+requests>=2.31.0            # Für Miro & Figma API Calls (#1010, #1011)

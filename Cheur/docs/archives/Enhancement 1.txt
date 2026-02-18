@@ -1,0 +1,82 @@
+﻿Projekt Backlog & Status
+Stand: 08.12.2 (laut Dokument) / Februar 2025
+Dieses Dokument enthält die digitalisierte Liste der Backlog-Tickets und erledigten Stände basierend auf den Notizen.
+Ticket-Übersicht
+ID
+	Aufgabe / Beschreibung
+	Details & Anmerkungen
+	#1001
+	Oberfläche im Browser (Streamlit, Python)
+	Login-Funktionalität prüfen/implementieren.
+	#1002
+	Quelldefinitions-URL
+	Startpunkt für das Scannen festlegen.
+	#1003
+	Main Case Ausführung
+	Anlage Wettbewerber Dialog/Log (Da Main Case ausgeführt wird).
+	#1004
+	Identifikationslogik Wettbewerber
+	Identifikation nach Titel in der UI.
+	#1005
+	Ansicht spezifische Vergleichsobjekte
+	Kurzbeschreibung hinzufügen.
+	#1006
+	Anlage History-Layer
+	Für Traceback/Tracking von Studien.
+	#1007
+	Demo-Modus
+	Mit vorausgefüllten Datenbereichen.
+	#1008
+	Highlight Mockups
+	Bei neuen Änderungen hervorheben.
+	#1009
+	Eigene Docspace (LightTable) Applikation
+	Testen und integrieren.
+	#1010
+	Miro-API
+	Für Handover (evtl. Template erstellen).
+	#1011
+	Figma-API
+	Für Export und Handover.
+	#1012
+	Crawling & Sichtung
+	Test weiterer Crawling-Methoden und Website-Sichtungen.
+	#1013
+	Asset-Type: Icons
+	Icons aufnehmen.
+	#1014
+	Asset-Type: Video
+	Video-Assets beleuchten/analysieren.
+	#1015
+	Asset-Integration PPT
+	Bewertung automatisierte Asset-Integration in PowerPoint.
+	#1016
+	Wettbewerbsrecherche & Trends
+	Auslagern zur Vorabanalyse (Fit + Radar).
+	#1017
+	Unternehmensähnlichkeit
+	In der UI besser herausstellen.
+	#1018
+	ROI-Berechnung
+	PoC (Proof of Concept) für 1 Jahr berechnen.
+	#1019
+	Vorbereitung Teilen/Vertesting
+	Z.B. intern gehostete Version bereitstellen.
+	#1020
+	Farbkarten / Design-Übersicht
+	Anforderungsspezifisch für Design (schnelle Übersicht).
+	#1021
+	Entscheidungsmodell
+	Grundsätzliches Entscheidungsmodell anlegen (Staging).
+	#1022
+	Referenzkarte Auftraggeber
+	Anlage und Möglichkeiten des Vergleichs.
+	#1023
+	Reporting Anpassung
+	Anpassung des Reports nach dem Scan für Loop-Feedback (in Claude/Cloud).
+	#1024
+	Technische Dokumentation
+	Für Lot (?) und Backend-Systeme (BS).
+	Notizen zur Bearbeitung
+* Technologie-Stack: Hinweise auf Python, Streamlit, Figma API, Miro API.
+* Fokus: Der Schwerpunkt liegt auf Wettbewerbsanalyse, Crawling, Asset-Management (Icons/Video) und der Automatisierung von Reports/Handovers.

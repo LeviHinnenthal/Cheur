@@ -1,0 +1,385 @@
+/**
+ * Phase 4 + 5: Advanced Animations & Interactions
+ * Brand Scouter - JavaScript Animation Controller
+ */
+
+// ============================================
+// PHASE 4.3: SCROLL ANIMATIONS
+// ============================================
+
+class ScrollAnimator {
+    constructor() {
+        this.elements = [];
+        this.observer = null;
+        this.init();
+    }
+
+    init() {
+        // Create Intersection Observer
+        const options = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2 // Trigger when 20% visible
+        };
+
+        this.observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    // Optional: unobserve after animation (one-time)
+                    // this.observer.unobserve(entry.target);
+                }
+            });
+        }, options);
+
+        // Observe all elements with scroll-animate classes
+        this.observeElements();
+    }
+
+    observeElements() {
+        const selectors = ['.scroll-animate', '.scroll-fade', '.scroll-scale'];
+
+        selectors.forEach(selector => {
+            const elements = document.querySelectorAll(selector);
+            elements.forEach(el => {
+                this.observer.observe(el);
+                this.elements.push(el);
+            });
+        });
+    }
+
+    // Counter animation for statistics
+    animateCounter(element, start, end, duration = 2000) {
+        const range = end - start;
+        const increment = range / (duration / 16); // 60fps
+        let current = start;
+
+        const updateCounter = () => {
+            current += increment;
+            if (current < end) {
+                element.textContent = Math.floor(current);
+                requestAnimationFrame(updateCounter);
+            } else {
+                element.textContent = end;
+            }
+        };
+
+        updateCounter();
+    }
+
+    // Add element dynamically
+    observe(element) {
+        if (element && !this.elements.includes(element)) {
+            this.observer.observe(element);
+            this.elements.push(element);
+        }
+    }
+
+    // Destroy observer
+    destroy() {
+        if (this.observer) {
+            this.observer.disconnect();
+        }
+    }
+}
+
+// ============================================
+// PHASE 5.1: PARALLAX SCROLLING
+// ============================================
+
+class ParallaxEffect {
+    constructor() {
+        this.elements = [];
+        this.ticking = false;
+        this.scrollY = 0;
+        this.init();
+    }
+
+    init() {
+        // Find all parallax elements
+        this.elements = [
+            ...document.querySelectorAll('.parallax-slow'),
+            ...document.querySelectorAll('.parallax-medium'),
+            ...document.querySelectorAll('.parallax-fast')
+        ];
+
+        // Attach scroll listener
+        window.addEventListener('scroll', () => {
+            this.scrollY = window.scrollY;
+            this.requestTick();
+        }, { passive: true });
+    }
+
+    requestTick() {
+        if (!this.ticking) {
+            requestAnimationFrame(() => this.update());
+            this.ticking = true;
+        }
+    }
+
+    update() {
+        this.elements.forEach(el => {
+            const speed = el.classList.contains('parallax-slow') ? 0.3 :
+                         el.classList.contains('parallax-medium') ? 0.5 : 0.8;
+
+            const yPos = -(this.scrollY * speed);
+            el.style.transform = `translateY(${yPos}px)`;
+        });
+
+        this.ticking = false;
+    }
+}
+
+// ============================================
+// PHASE 5.3: PARTICLE EFFECTS
+// ============================================
+
+class ParticleSystem {
+    constructor(containerSelector, options = {}) {
+        this.container = document.querySelector(containerSelector);
+        if (!this.container) return;
+
+        this.options = {
+            count: options.count || 20,
+            color: options.color || 'rgba(88, 166, 255, 0.4)',
+            size: options.size || 4,
+            speed: options.speed || 8,
+            enableOrange: options.enableOrange || false,
+            ...options
+        };
+
+        this.particles = [];
+        this.init();
+    }
+
+    init() {
+        // Create particles container
+        const particlesContainer = document.createElement('div');
+        particlesContainer.className = 'particles-container';
+        this.container.appendChild(particlesContainer);
+
+        // Generate particles
+        for (let i = 0; i < this.options.count; i++) {
+            this.createParticle(particlesContainer, i);
+        }
+    }
+
+    createParticle(container, index) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+
+        // Random positioning
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * this.options.speed + 's';
+        particle.style.animationDuration = (this.options.speed + Math.random() * 4) + 's';
+
+        // Randomize size
+        const size = this.options.size + Math.random() * 2;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+
+        // Color variation
+        if (this.options.enableOrange && Math.random() > 0.7) {
+            particle.classList.add('particle-orange');
+        } else {
+            particle.style.background = this.options.color;
+        }
+
+        container.appendChild(particle);
+        this.particles.push(particle);
+    }
+
+    destroy() {
+        const container = this.container.querySelector('.particles-container');
+        if (container) {
+            container.remove();
+        }
+    }
+}
+
+// ============================================
+// PHASE 5.4: 3D CARD TILT EFFECT
+// ============================================
+
+class CardTilt {
+    constructor(selector) {
+        this.cards = document.querySelectorAll(selector);
+        this.init();
+    }
+
+    init() {
+        this.cards.forEach(card => {
+            card.addEventListener('mousemove', (e) => this.handleTilt(e, card));
+            card.addEventListener('mouseleave', () => this.resetTilt(card));
+        });
+    }
+
+    handleTilt(event, card) {
+        const rect = card.getBoundingClientRect();
+        const x = event.clientX - rect.left;
+        const y = event.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateX = (y - centerY) / 10; // Max 10deg rotation
+        const rotateY = (centerX - x) / 10;
+
+        card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+    }
+
+    resetTilt(card) {
+        card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
+    }
+}
+
+// ============================================
+// UTILITY FUNCTIONS
+// ============================================
+
+// Debounce function for performance
+function debounce(func, wait) {
+    let timeout;
+    return function executedFunction(...args) {
+        const later = () => {
+            clearTimeout(timeout);
+            func(...args);
+        };
+        clearTimeout(timeout);
+        timeout = setTimeout(later, wait);
+    };
+}
+
+// Throttle function for scroll events
+function throttle(func, limit) {
+    let inThrottle;
+    return function(...args) {
+        if (!inThrottle) {
+            func.apply(this, args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
+
+// Smooth scroll to element
+function smoothScrollTo(element, duration = 1000) {
+    const targetPosition = element.getBoundingClientRect().top + window.pageYOffset;
+    const startPosition = window.pageYOffset;
+    const distance = targetPosition - startPosition;
+    let startTime = null;
+
+    function animation(currentTime) {
+        if (startTime === null) startTime = currentTime;
+        const timeElapsed = currentTime - startTime;
+        const run = ease(timeElapsed, startPosition, distance, duration);
+        window.scrollTo(0, run);
+        if (timeElapsed < duration) requestAnimationFrame(animation);
+    }
+
+    function ease(t, b, c, d) {
+        t /= d / 2;
+        if (t < 1) return c / 2 * t * t + b;
+        t--;
+        return -c / 2 * (t * (t - 2) - 1) + b;
+    }
+
+    requestAnimationFrame(animation);
+}
+
+// ============================================
+// INITIALIZATION
+// ============================================
+
+class BrandScouterAnimations {
+    constructor() {
+        this.scrollAnimator = null;
+        this.parallaxEffect = null;
+        this.particleSystems = [];
+        this.cardTilts = [];
+    }
+
+    init() {
+        // Wait for DOM to be ready
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', () => this.setup());
+        } else {
+            this.setup();
+        }
+    }
+
+    setup() {
+        console.log('🎨 Initializing Brand Scouter Animations...');
+
+        // Phase 4.3: Scroll Animations
+        this.scrollAnimator = new ScrollAnimator();
+
+        // Phase 5.1: Parallax Effects
+        if (document.querySelector('.parallax-slow, .parallax-medium, .parallax-fast')) {
+            this.parallaxEffect = new ParallaxEffect();
+        }
+
+        // Phase 5.3: Particles (only on hero sections, performance-conscious)
+        const heroSection = document.querySelector('.hero-section, .header-section');
+        if (heroSection) {
+            this.particleSystems.push(
+                new ParticleSystem('.hero-section', {
+                    count: 15,
+                    speed: 10,
+                    enableOrange: true
+                })
+            );
+        }
+
+        // Phase 5.4: 3D Card Tilt
+        if (document.querySelectorAll('.card-3d').length > 0) {
+            this.cardTilts.push(new CardTilt('.card-3d'));
+        }
+
+        // Counter animations for statistics
+        this.initCounters();
+
+        console.log('✓ Animations initialized successfully');
+    }
+
+    initCounters() {
+        const counters = document.querySelectorAll('.counter[data-target]');
+        counters.forEach(counter => {
+            const target = parseInt(counter.dataset.target);
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        this.scrollAnimator.animateCounter(counter, 0, target, 2000);
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+            observer.observe(counter);
+        });
+    }
+
+    // Clean up all animations
+    destroy() {
+        if (this.scrollAnimator) this.scrollAnimator.destroy();
+        this.particleSystems.forEach(ps => ps.destroy());
+        console.log('✓ Animations destroyed');
+    }
+}
+
+// Auto-initialize
+const brandScouterAnimations = new BrandScouterAnimations();
+brandScouterAnimations.init();
+
+// Export for external use
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = {
+        ScrollAnimator,
+        ParallaxEffect,
+        ParticleSystem,
+        CardTilt,
+        BrandScouterAnimations,
+        debounce,
+        throttle,
+        smoothScrollTo
+    };
+}
